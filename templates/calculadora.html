@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Crédito de Carbono</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container-calc">
+      <h1>Calculadora de Crédito de Carbono</h1>
+
+      <form id="calcForm">
+        <label>Atividade:</label>
+        <select id="atividade">
+          {% for nome, fator in fatores.items() %}
+          <option value="{{ fator }}">{{ nome }}</option>
+          {% endfor %}
+          <option value="personalizado">Personalizado</option>
+        </select>
+
+        <label>Quantidade (km, kWh, etc.):</label>
+        <input type="text" id="quantidade" placeholder="Ex: 120" required />
+
+        <label>Fator (kg CO2e/unidade):</label>
+        <input type="text" id="fator" placeholder="Ex: 0.192" required />
+
+        <button type="button" id="btnCalcular">Incluir</button>
+      </form>
+
+      <h2>Entradas</h2>
+      <ul id="lista"></ul>
+
+      <h3 id="total">Total: 0.000 kg CO2e</h3>
+
+      <div class="actions">
+        <button id="btnExportar">Exportar CSV</button>
+        <button id="btnLimpar">Limpar Tudo</button>
+      </div>
+      <div class="btn-voltar-container">
+        <button type="button" id="btn" onclick="window.location.href='{{ url_for('home') }}'">Voltar</button>
+      </div>
+
+
+  </body>
+</html>
